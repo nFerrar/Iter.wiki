@@ -1,3 +1,1 @@
-@n_ferrar
-
-www.nicholas-ferrar.net
+@n_ferrar | www.nicholas-ferrar.net
