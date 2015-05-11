@@ -1,0 +1,1 @@
+Structure variables and usage here.
