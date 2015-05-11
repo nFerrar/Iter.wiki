@@ -1,0 +1,1 @@
+NPC  variables and usage here.
