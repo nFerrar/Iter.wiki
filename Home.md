@@ -12,3 +12,5 @@ Anyone with a basic understanding of Python should be able to fully utilise/modi
 The pages of this Wiki will cover the various elements of Iter and how you can use them to tell your own story.
 
 Watch this space.
+
+[Intro to Iter](https://github.com/nFerrar/Iter/wiki/Intro-to-Iter:-Making-a-Game) - A guide to making games with the Iter engine.
