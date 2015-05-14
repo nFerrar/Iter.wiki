@@ -15,7 +15,12 @@ Watch this space.
 
 [Intro to Iter](https://github.com/nFerrar/Iter/wiki/Intro-to-Iter:-Making-a-Game) - A guide to making games with the Iter engine.
 
-Types of Things - Iter is built around the idea of simplicity through flexibility, and to that end, all elements of gameplay fall into one of six things:
+Types of Things
+---
+
+Iter is built around the idea of simplicity through flexibility, and to that end, all elements of gameplay fall into one of six things:
+
+-----------
 
 [Zone](https://github.com/nFerrar/Iter/wiki/Zones) - Rooms, locations, places and areas. If you would consider it one of those, it's a Zone.
 
