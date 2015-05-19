@@ -117,7 +117,7 @@ String: This is the trigger condition for the attached Event. See the Events pag
 Event:
 ---
 
-String: The name of the Event object attached to this location. Case Sensitive.
+EventObject: The Event object attached to this location.
 
 Structures:
 ---
