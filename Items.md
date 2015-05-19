@@ -68,3 +68,9 @@ Event:
 ---
 
 EventObject: The Event attached to this item.
+
+
+Summary:
+===
+
+As with most components of the Iter engine, Items can be used on their own or with an event. Events are where the majority of Iter's power comes from, but flavour text can also be made without having to define a whole Event.
