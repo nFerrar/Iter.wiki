@@ -69,6 +69,16 @@ Event:
 
 EventObject: The Event attached to this item.
 
+Additional:
+===
+
+There also needs to be a variable in the engine called itemList, containing a list of all items in the game.
+
+An example of it would be:
+
+    itemList = ["light", "box", "key",]
+
+Note that these strings are the name of the ItemObject itself, not the name variable stored in the Item.
 
 Summary:
 ===
