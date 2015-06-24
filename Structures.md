@@ -10,6 +10,22 @@ And for reference, here is a fully defined structure:
 
     wall = Structure("a suspicious wall", "a wall that seems a little off. With a closer inspection, it almost sounds hollow.", False, False, "none", "none", True, hiddenDoorEvent)
 
-As you can see it is decidedly simpler than a item. Lets look at each variable individually.
+As you can see it is decidedly simpler than an item. Lets look at each variable individually.
 
-DO THE THING HERE>
+Name - String: The name of the structure, as it will appear when the room is searched. Should be short.
+
+Description - String: A descriptive sentence, should start in lowercase as it will be proceeded in the manner of "You see ".
+
+bUsable - Bool: Set to true if this Structure can be used.
+
+bUseAlone - Bool: Set to true if this structure can be used on it's own. Set to false if it must be used with another object.
+
+otherItem - String: the name of the other Item this Structure needs to be used with (if both previous Bools are true).
+
+useEvent - EventObject: the event object which should be triggered upon successful use of this structure
+
+bExamineEvent - Bool: Set this to true if you would like this structure to trigger an event when it is examined. This can be in conjunction with the Use event.
+
+examineEvent - EventObject: the event that will be triggered if the structure is examined.
+
+Like items, the Iter engine requires a list of all structures to be present for searching/referencing. Ensure it is called structureList and has its entires in string (eg ["wall", "switch", "door",]
