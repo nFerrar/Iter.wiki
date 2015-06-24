@@ -22,16 +22,16 @@ Iter is built around the idea of simplicity through flexibility, and to that end
 
 -----------
 
-[Zone](https://github.com/nFerrar/Iter/wiki/Zones) - Rooms, locations, places and areas. If you would consider it one of those, it's a Zone.
+[Zone](https://github.com/nFerrar/Iter/wiki/Zones) - Rooms, locations, places and areas. If you would consider it one of those, it's a Zone. A place the character can be.
 
 [Items](https://github.com/nFerrar/Iter/wiki/Items) - Anything the player can pick up, drop and use. If it's a thing, it's an Item.
 
-[Containers](https://github.com/nFerrar/Iter/wiki/Containers) - A thing that you can keep other things in. A box, hollow log, cabinet, pocket dimension, you name it. If you can keep things in it and can't carry it, its a Container.
+[Containers](https://github.com/nFerrar/Iter/wiki/Containers) - A thing that you can keep other things in. A box, hollow log, cabinet, pocket dimension, you name it. If you can keep things in it, its a Container.
 
 [Structures](https://github.com/nFerrar/Iter/wiki/Structures) - Walls, pillars, general structures of interest that need to standout from the Zone.
 
 [NPCs](https://github.com/nFerrar/Iter/wiki/NPCs) - Other characters, people, persons and peeps. Talk to them, fight them (yet to come) and generally interact with them.
 
-[Events](https://github.com/nFerrar/Iter/wiki/Events) - The lift blood of the Iter engine. Events can be triggered by any of the above in a variety of ways, and can perform a vast array of actions, such as displaying messages, moving the player to other rooms, adding and removing items and so much more.
+[Events](https://github.com/nFerrar/Iter/wiki/Events) - The life blood of the Iter engine. Events can be triggered by any of the above in a variety of ways, and can perform a vast array of actions, such as displaying messages, moving the player to other rooms, adding and removing items and so much more.
 
 This is just the beginning.
