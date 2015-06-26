@@ -30,7 +30,7 @@ As you can see there are a lot of variable present. Lets look at the actual Obje
 
 That's better.
 
-These 16 variables are all there is to now about any Zone the player may be in.
+These 16 variables are all there is to know about any Zone the player may be in.
 
 Name:
 ---
