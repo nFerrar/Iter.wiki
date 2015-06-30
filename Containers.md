@@ -10,7 +10,7 @@ Variables:
 
 There are many variables in the Container Object, very many. More than any other class in Iter, suprisingly. Her they are laid out in the object:
 
-    def __init__(self, name, description, bPickUp, openDescription, contents, openText, closeText, bOpen, bUseable, bUseAlone, useWith, useText, bEvent, Trigger, Event, bLocked, keyItem, lockedText, unlockText, lockedDesc):
+    def __init__(self, name, description, bPickUp, openDescription, contents, openText, closeText, bOpen, bUseable, bUseAlone, useWith, useText, bEvent, Trigger, Event, bLocked, keyItem, lockedText, unlockText, lockedDesc, bDestroyKey, keyDestroyText):
 
 Obviously this is not completely descriptive. Here is a container being created:
 
@@ -18,7 +18,7 @@ Obviously this is not completely descriptive. Here is a container being created:
 	"key" : 1,
 	"cloth" : 5,
 	}
-    box = Container("a box", "a wooden crate, covered in dust. It looks old, and has hinges on the back edge.", False, "an open wooden box, emanating a musty small from it's dark interior.", boxContents, "As you slowly open the box it's hinges give a protesting groan and despite your gentle motions you are surrounded by a plume of dust which slowly settles to the floor.", "You close the box with a creak.", False, False, False, "None, error", "none, error", True, "closeContainer", boxEvent, False, "none", "none", "none", "none")
+    box = Container("a box", "a wooden crate, covered in dust. It looks old, and has hinges on the back edge.", False, "an open wooden box, emanating a musty small from it's dark interior.", boxContents, "As you slowly open the box it's hinges give a protesting groan and despite your gentle motions you are surrounded by a plume of dust which slowly settles to the floor.", "You close the box with a creak.", False, False, False, "None, error", "none, error", True, "closeContainer", boxEvent, False, "none", "none", "none", "none", False, "none")
 
 A large amount of information to be sure. Lets break those Variables down individually:
 
@@ -128,6 +128,16 @@ lockedDesc
 ---
 
 String: Standalone text to display when the player examines this container while it is still locked.
+
+bDestroyKey:
+---
+
+Bool: True if the keyItem should be destroyed(removed from the player inventory) when they unlock this container.
+
+keyDestroyText:
+---
+
+String: Standalone text to be displayed when/if the keyItem is destroyed, to explain why the player no longer has that item. Optional, but recommended.
 
 Additional:
 ===
