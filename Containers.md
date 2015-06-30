@@ -10,7 +10,7 @@ Variables:
 
 There are many variables in the Container Object, very many. More than any other class in Iter, suprisingly. Her they are laid out in the object:
 
-    def __init__(self, name, description, bPickUp, openDescription, contents, openText, closeText, bOpen, bUseable, bUseAlone, useWith, useText, bEvent, Trigger, Event):
+    def __init__(self, name, description, bPickUp, openDescription, contents, openText, closeText, bOpen, bUseable, bUseAlone, useWith, useText, bEvent, Trigger, Event, bLocked, keyItem, lockedText, unlockText, lockedDesc):
 
 Obviously this is not completely descriptive. Here is a container being created:
 
@@ -18,7 +18,7 @@ Obviously this is not completely descriptive. Here is a container being created:
 	"key" : 1,
 	"cloth" : 5,
 	}
-    box = Container("a box", "a wooden crate, covered in dust. It looks old, and has hinges on the back edge.", False, "an open wooden box, emanating a musty small from it's dark interior.", boxContents, "As you slowly open the box it's hinges give a protesting groan and despite your gentle motions you are surrounded by a plume of dust which slowly settles to the floor.", "You close the box with a creak.", False, False, False, "None, error", "none, error", True, "closeContainer", boxEvent)
+    box = Container("a box", "a wooden crate, covered in dust. It looks old, and has hinges on the back edge.", False, "an open wooden box, emanating a musty small from it's dark interior.", boxContents, "As you slowly open the box it's hinges give a protesting groan and despite your gentle motions you are surrounded by a plume of dust which slowly settles to the floor.", "You close the box with a creak.", False, False, False, "None, error", "none, error", True, "closeContainer", boxEvent, False, "none", "none", "none", "none")
 
 A large amount of information to be sure. Lets break those Variables down individually:
 
@@ -103,6 +103,31 @@ Event
 ---
 
 EventObject: The event to be triggered by this container when the Trigger condition is met.
+
+bLocked
+---
+
+Bool: True if the container should be locked. The container should also be closed (bOpen = False)
+
+keyItem
+---
+
+String: Name of Item Object needed to unlock this Container (must be in the player inventory).
+
+lockedText
+---
+
+String: Standalone (capitalised) text to display if the player tried to open a locked container without the keyItem.
+
+unlockText
+---
+
+String: Standalone text to display when the player successfully unlocks the container (proceeds the opening text).
+
+lockedDesc
+---
+
+String: Standalone text to display when the player examines this container while it is still locked.
 
 Additional:
 ===
