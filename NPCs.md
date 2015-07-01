@@ -1,7 +1,7 @@
 Description:
 ===
 
-NPCs are anything or anyone that could be considered a semi-sentient being. Specifically, they have stats, an inventory and the option to be talked to. They can also be fought, either attacking the player of being attacked by the player. They have a long list of variables and can be quite in-depth. Let's have a look:
+NPCs (Non-Player Characters) are anything or anyone that could be considered a semi-sentient being. Specifically, they have stats, an inventory and the option to be talked to. They can also be fought, either attacking the player of being attacked by the player. They have a long list of variables and can be quite in-depth. Let's have a look:
 
 Variables:
 ===
@@ -45,7 +45,7 @@ As you can see, there is a decent collection of variables. Let's look at one bei
 		"goodbye" : "'Get the fuck out.'",
 		},
 	}
-bobEvent = {
+    bobEvent = {
 	"fuck" : "bobFuckEvent",
 	"me" : "bobMeEvent",
 	"how" : "bobHowEvent",
@@ -61,6 +61,123 @@ bobEvent = {
 Quite large and complex, our Bob is, isn't he?
 
 As you can see, there is a large amount of nested data. This will all be covered below. For now, let's break Bob down into his component parts.
+
+name
+---
+
+String: This is the characters name. Stands on its own.
+
+pronouns
+---
+
+Dictionary of Strings: This is the pronouns by which this character should be referred. The Dictionary should always have the same Keys, as follows for a male NPC:
+
+    NPCPronouns = {
+	"he" : "He",
+	"his" : "His",
+	"him" : "Him",
+	}
+
+A female NPC would have the following:
+
+    NPCPronouns = {
+	"he" : "She",
+	"his" : "Her",
+	"him" : "Her",
+	}
+
+The key is used by the engine to determine which should be used in which instance. You should always capitalise these pronouns, so they can be used at the beginning of sentences.
+
+inventory
+---
+
+Dictionary of Integers: This is the NPCs inventory, the key being the Item as defined, and the value being the quantity.
+
+Mind
+---
+
+Integer: This is the NPCs Mind Level, used to calculate hits/misses with Mind attacks.
+
+Body
+---
+
+Integer: This is the NPCs Body Level, used as above.
+
+Spirit
+---
+
+Integer: NPCs Spirit Level.
+
+HP
+---
+
+Integer: NPCs Health, which is affected by Body attacks. When depleted the NPC will lose the combat.
+
+SP
+---
+
+Integer: As above for Spirit.
+
+MP
+---
+
+Integer: As above for Mind.
+
+description
+---
+
+String: Long description of the NPC. Should start lowercase, the engine will proceed this with "You see ".
+
+bEvent
+---
+
+Bool: True if this NPC will trigger an Event (see Events for full event Trigger list)
+
+Trigger
+---
+
+String: The triggering situation for this NPCs event. See events for trigger list.
+
+Event
+---
+
+EventObject: The event object to be triggered.
+
+Convo
+---
+
+Dictionary of Dictionaries and Strings: This is a doozy. The Iter engine supports conversation trees. This variable is where the engine stores this characters dialogue, and as such the structure must follow certain rules.
+
+Here is a very simple dialogue 'tree':
+
+    NPCDialogue = {
+        "intro" : {
+            "introtext" : "Hi, my name is Bob, how can I help you?",
+            "none" : "I'm sorry, I didn't understand that.",
+            "buy" : "What would you like to buy?",
+            "sell" : "What is it you would like to sell?",
+            "catalogue" : {
+                "introtext" : "What would you like to see from our catalogue?",
+                "new" : "We have no new items I'm sorry.",
+                }
+            "goodbye" : "Goodbye, stranger.",
+            }
+        }
+
+Okay so it's not that simple.
+
+The key is the cue to say that line of dialogue and will be searched for in the Players input.
+The deeper levels indicate another dialogue branch, allowing for deeper conversations. Each branch(including the main one) needs to have the "introtext" key to begin on. The "none" and "goodbye" keys are also needed on the lowest level to be used in their respective instances (when a keyword is not found and when exiting conversation).
+
+bAggressive
+---
+
+
+
+Attacks
+---
+
+
 
 Additional:
 ===
