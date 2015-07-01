@@ -1,1 +1,19 @@
-NPC  variables and usage here.
+Description:
+===
+
+here
+
+Variables:
+===
+
+here
+
+Additional:
+===
+
+here
+
+Summary:
+===
+
+here
