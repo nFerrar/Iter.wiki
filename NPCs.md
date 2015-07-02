@@ -1,7 +1,7 @@
 Description:
 ===
 
-NPCs (Non-Player Characters) are anything or anyone that could be considered a semi-sentient being. Specifically, they have stats, an inventory and the option to be talked to. They can also be fought, either attacking the player of being attacked by the player. They have a long list of variables and can be quite in-depth. Let's have a look:
+NPCs (Non-Player Characters) are anything or anyone that could be considered a semi-sentient being. Specifically, they have stats, an inventory and the option to be talked to. They can also be fought, either attacking the player or being attacked by the player. They have a long list of variables and can be quite in-depth. Let's have a look:
 
 Variables:
 ===
@@ -166,25 +166,26 @@ Here is a very simple dialogue 'tree':
 
 Okay so it's not that simple.
 
-The key is the cue to say that line of dialogue and will be searched for in the Players input.
+The key is the cue, say that line of dialogue and it will be searched for from the Players input. So in the above example, if the player said "I want to buy something." the engine would see the word "buy" and make Bob say "What would you like to buy?".
+
 The deeper levels indicate another dialogue branch, allowing for deeper conversations. Each branch(including the main one) needs to have the "introtext" key to begin on. The "none" and "goodbye" keys are also needed on the lowest level to be used in their respective instances (when a keyword is not found and when exiting conversation).
 
 bAggressive
 ---
 
-
+Bool: If this is True, the NPC will attack the player the second the player enters the one they are in. If false they will not attack.
 
 Attacks
 ---
 
-
+Dictionary of Strings: Much like the Pronouns Dictionary, this one must have consistent keys AND I DONT HAVE AN EXAMPLE OH GOD NOOOOO
 
 Additional:
 ===
 
-here
+NPCs are known to be rather dimensional at this stage, and they will no doubt have more functionality added in the future.
 
 Summary:
 ===
 
-here
+NPCs, although they have less variables than a Container, are much more convoluted and confusing to build. Their conversation trees alone can take lot's of work. And while currently the only way of getting an item off them is through killing them, you can also use Events to fudge the passing of objects. That said, as NPCs only currently support a single event, this is limited. This will be changed in the near future.
