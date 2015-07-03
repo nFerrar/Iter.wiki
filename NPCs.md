@@ -178,7 +178,15 @@ Bool: If this is True, the NPC will attack the player the second the player ente
 Attacks
 ---
 
-Dictionary of Strings: Much like the Pronouns Dictionary, this one must have consistent keys AND I DONT HAVE AN EXAMPLE OH GOD NOOOOO
+Dictionary of List of Strings: Much like the Pronouns Dictionary, this one must have consistent keys to allow the engine to use them properly. Here is an exaple:
+
+    playerAttacks = {
+	"HP": ["You strike out at the enemy,", "With a yell you batter your opponent with a series of blows,"],
+	"SP" : ["You yell in an attempt intimidate the enemy,", "You sling a slew of insults at your opponent,"],
+	"MP" : ["Summoning your inner reserves, you focus energy at your enemy,", "You thrust forward your arm, letting out a stream of energy,"]
+	}
+
+The List marked HP will be randomly pulled from when the NPC makes a Body attack, same goes for the SP and MP for Spirit and Mind. These strings are standalone and should begin and end as such.
 
 Additional:
 ===
