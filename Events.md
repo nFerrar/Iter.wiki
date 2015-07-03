@@ -1,17 +1,134 @@
 Description:
 ===
 
-here
+Events are the life blood of the Iter engine. Although their capabilities are simplistic on their own, the fact that they can be triggered by any player interaction means that they can take the place of very advanced game mechanics, so long as they are suitably built.
 
 Variables:
 ===
 
-here
+Event's have deceptively few variables, as their power comes from built-in functions. Nevertheless, let's look at what they need to be defined.
+
+    def __init__(self, Location, Character, EventActions, EventOrder, Repeat, bToConversation, NPC):
+
+Compared to any other Class in Iter, this is a mall list. Let's look at one being made:
+
+    testEventActions = {
+	"PRINT" : "It seems you won't be able to go any further for now, have some clothes and a wallet.",
+	"ADDTOINVENTORY" : "clothing",
+	"ADDITEM" : "wallet",
+	}
+    testEventOrder = ["PRINT", "ADDTOINVENTORY", "ADDITEM"]
+    testEvent = Event("none", "none", testEventActions, testEventOrder, -1, False, "none")
+
+Clearly, something sneaky is being done, with three out of seven variables being "none". Let us look at them individually.
+
+Location
+---
+
+Null: This variable should be a string of "none" at all times. It is handed the current Zone when it is Triggered.
+
+Character
+---
+
+Null: as above, this should be a string "none", as it is handed the current player status at trigger time.
+
+EventActions
+---
+
+Dictionary of stuff: These are complicated and are fully explained below. The Key is the type of action, and the value is the content of that action.
+
+EventOrder
+---
+
+List of EventAction(String): Since dictionaries are not ordered in Python, the Event will use this List(which is ordered) to perform the actions in the correct sequence, which can be very important for certain Events (moving rooms and altering their contents, for example.). Due to this, the Iter engine currently only can run events that use any action no more than once, but they can trigger other events, so a chain of events could perform the same action any number of times.
+
+Repeat
+---
+
+Integer: This is how many times the event should run before closing down. So if this is set to 1 it will run once. If it is set to 5 it will run five times. If you want the event to run indefinitely, set this to -1.
+
+bToConversation
+---
+
+Bool: Set this to true if this event should end by putting the Player into a conversation with an NPC. If false it will simply end the event as normal. This is good for events that are triggered from within a conversation that needs to continue post-event.
+
+NPC
+---
+
+String: The name of the NPCObject that this event should make the player talk to, if bToConversation above is set to True. If it is False then leave this as a string of "none"
 
 Additional:
 ===
 
-here
+So with all that sorted, what the hell are Events? Clearly their variable names alone do not glean much knowledge upon their usage. Let's look at what actions they can perform.
+
+Event Actions:
+---
+
+Event actions are the actions that Events can perform in running. Each can only be done once per-event, but as you will see below, Events can trigger other events, and as such can overcome this short coming while I work on a fix.
+Lets look at the Actions:
+
+-**PRINT** (Print)
+
+Takes a string {"PRINT" : "Print this."} to be displayed to the screen.
+
+-**ADDTOINVENTORY** (Add To Inventory)
+
+Takes a list {"ADDTOINVENTORY" : ["cloth", 1]} and adds the first value (The item) to the player inventory, setting the quantity to the second value.
+
+-**REMOVEFROMINVENTORY** (Remove From Inventory)
+
+
+
+-ADDITEM
+
+-REMOVEITEM
+
+-TELEPORT
+
+-ADDEXIT
+
+-REMOVEEXIT
+
+-WAIT
+
+-ADDSTRUCTURE
+
+-REMOVESTRUCTURE
+
+-ADDNPC
+
+-REMOVENPC
+
+-ADDTONPCINVENTORY
+
+-REMOVEFROMNPCINVENTORY
+
+-RANDOMEVENT
+
+-MODIFYPCHP
+
+-MODIFYPCSP
+
+-MODIFYPCMP
+
+-MODIFYPCMIND
+
+-MODIFYPCBODY
+
+-MODIFYPCSPIRIT
+
+-SETPCHP
+
+-SETPCSP
+
+-SETPCMP
+
+-SETPCMIND
+
+-SETPCBODY
+
+-SETPCSPIRIT
 
 Trigger Conditions:
 ---
