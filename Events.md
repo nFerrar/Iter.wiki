@@ -78,31 +78,55 @@ Takes a list {"ADDTOINVENTORY" : ["cloth", 1]} and adds the first value (The ite
 
 -**REMOVEFROMINVENTORY** (Remove From Inventory)
 
+Takes a list {"REMOVEFROMINVENTORY" : ["cloth", 1]} and removes the first value (the item) from the player inventory, taking as many as listed in the second value.
+
+-**ADDITEM** (Add Item)
+
+Takes a list {"ADDITEM" : ["cloth", 1]} and adds the first value (the item) to the current Zone, using the second value as quantity.
+
+-**REMOVEITEM** (Remove Item)
+
+Takes a list {"REMOVEFROMINVENTORY" : ["cloth", 1]} and removes the first value (the item) from the current Zone, taking as many as listed in the second value.
+
+-**TELEPORT** (Teleport)
+
+Takes a string of the name of a Zone, and teleports the player to that zone without informing them {"TELEPORT" : "testZone"}. Good for making a Zone 'change' some way, like suddenly going dark, suddenly aging, or literally Teleporting the player elsewhere.
+
+-**ADDEXIT** (Add Exit)
+
+Takes a list {"ADDEXIT" : ["north", "testZone"]} and adds the second value as a roomObject in the direction of the first value.
+
+-**REMOVEEXIT** (Remove Exit)
+
+Takes a list {"ADDEXIT" : ["north", "testZone"]} and removes the second value as a roomObject from the direction of the first value.
+
+-**WAIT** (Wait)
+
+Takes a string {"WAIT" : "This is the text."} and will display that text (optional) and then wait for the player to press Enter. Good for pages in a book.
+
+-**ADDSTRUCTURE** (Add Structure)
+
+Are you seeing a pattern yet? This takes a string, the name of a structureObject, and adds it to the current Zone. {"ADDSTRUCTURE" : "pillar"}.
+
+-*REMOVESTRUCTURE** (Remove Structure)
+
+This should be simple. This takes a string, the name of a structureObject, and removes it from the current Zone. {"ADDSTRUCTURE" : "pillar"}.
+
+-**ADDNPC** (Add NPC)
+
+Takes a string {"ADDNPC" : "bob" } and adds the correlating NPC to the current zone.
+
+-**REMOVENPC** (Remove NPC)
+
+Takes a string {"ADDNPC" : "bob" } and removes the correlating NPC to the current zone.
+
+-**ADDTONPCINVENTORY** (Add To NPC Inventory)
+
+Takes a list, where the first value is the NPC, the second is the Item, and the third is the quantity {"ADDTONPCINVENTORY" : ["bob", "cloth", 1]} and adds the item to the NPC in the indicated amount.
+
+-**REMOVEFROMNPCINVENTORY** (Remove From NPC Inventory)
 
 
--ADDITEM
-
--REMOVEITEM
-
--TELEPORT
-
--ADDEXIT
-
--REMOVEEXIT
-
--WAIT
-
--ADDSTRUCTURE
-
--REMOVESTRUCTURE
-
--ADDNPC
-
--REMOVENPC
-
--ADDTONPCINVENTORY
-
--REMOVEFROMNPCINVENTORY
 
 -RANDOMEVENT
 
