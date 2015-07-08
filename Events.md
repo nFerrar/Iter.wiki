@@ -108,7 +108,7 @@ Takes a string {"WAIT" : "This is the text."} and will display that text (option
 
 Are you seeing a pattern yet? This takes a string, the name of a structureObject, and adds it to the current Zone. {"ADDSTRUCTURE" : "pillar"}.
 
--*REMOVESTRUCTURE** (Remove Structure)
+-**REMOVESTRUCTURE** (Remove Structure)
 
 This should be simple. This takes a string, the name of a structureObject, and removes it from the current Zone. {"ADDSTRUCTURE" : "pillar"}.
 
@@ -126,40 +126,120 @@ Takes a list, where the first value is the NPC, the second is the Item, and the 
 
 -**REMOVEFROMNPCINVENTORY** (Remove From NPC Inventory)
 
+Takes a list, where the first value is the NPC, the second is the Item, and the third is the quantity {"ADDTONPCINVENTORY" : ["bob", "cloth", 1]} and removes the item from the NPC in the indicated amount.
 
+-**RANDOMEVENT** (Random Event)
 
--RANDOMEVENT
+Takes a list of event names in string form {"RANDOMEVENT" : ["event1", "event2", "event3"]} and rolls and random number generator to select an event at random, and then triggers it. Weight can be achieved by having a random event roll another random event (kind of like confirming a crit, if your into that.).
 
--MODIFYPCHP
+*This must be the last eventAction for the event it is in.*
 
--MODIFYPCSP
+-**EVENT** (Event)
 
--MODIFYPCMP
+Takes an event name in String form {"EVENT" : "event1"} and triggers that event, ending the current one.
 
--MODIFYPCMIND
+*This must be the last eventActon in the event it is in.*
 
--MODIFYPCBODY
+-**MODIFYPCHP** (Modify PC HP)
 
--MODIFYPCSPIRIT
+Takes an integer (positive or negative) and adds it to the Player current HP. {"MODIFYPCHP" : -10 }
 
--SETPCHP
+-**MODIFYPCSP** (Modify PC SP)
 
--SETPCSP
+Takes an integer (positive or negative) and adds it to the Player current SP. {"MODIFYPCSP" : -10 }
 
--SETPCMP
+-**MODIFYPCMP** (Modify PC MP)
 
--SETPCMIND
+Takes an integer (positive or negative) and adds it to the Player current MP. {"MODIFYPCMP" : -10 }
 
--SETPCBODY
+-**MODIFYPCMIND** (Modify PC Mind)
 
--SETPCSPIRIT
+Takes an integer (positive or negative) and adds it to the Player current Mind stat. {"MODIFYPCMIND" : -10 }
+
+-**MODIFYPCBODY** (Modify PC Body)
+
+Takes an integer (positive or negative) and adds it to the Player current Body stat. {"MODIFYPCBODY" : -10 }
+
+-**MODIFYPCSPIRIT** (Modify PC Spirit)
+
+Takes an integer (positive or negative) and adds it to the Player current Spirit stat. {"MODIFYPCSPIRIT" : -10 }
+
+-**SETPCHP** (Set PC HP)
+
+Takes an integer (positive only) and sets the player HP to that amount. {"SETPCHP" : 50}
+
+-**SETPCSP** (Set PC SP)
+
+Takes an integer (positive only) and sets the player SP to that amount. {"SETPCSP" : 50}
+
+-**SETPCMP** (Set PC MP)
+
+Takes an integer (positive only) and sets the player MP to that amount. {"SETPCMP" : 50}
+
+-**SETPCMIND** (Set PC Mind)
+
+Takes an integer (positive only) and sets the player Mind to that amount. {"SETPCMIND" : 50}
+
+-**SETPCBODY** (Set PC Body)
+
+Takes an integer (positive only) and sets the player Body to that amount. {"SETPCBODY" : 50}
+
+-**SETPCSPIRIT** (Set PC Spirit)
+
+Takes an integer (positive only) and sets the player Spirit to that amount. {"SETPCSPIRIT" : 50}
 
 Trigger Conditions:
 ---
 
-here
+Within Iter events are triggered by a variety of actions, either performed by the player, other events, or the engine itself. If an item, container, structure or NPC has an event attached, it will also need a trigger condition defined.
+
+The following list contain the various trigger conditions available in Iter 1.0 (case sensitive0:
+
+**"searchZone"**
+
+For events attached to Zones, this will trigger when the player searches the Zone for items/contents.
+
+**"examineItem"**
+
+For events attached to items, containers, NPCs, Zones and structures. Will trigger when they are examine by the player.
+
+**"openContainer"**
+
+For containers, trigger when the player opens said container.
+
+**"closeContainer"**
+
+For containers, triggers when the container is closed.
+
+**"pickupItem"**
+
+For items, triggers when the item is picked up by the player.
+
+**"dropItem"**
+
+For items, triggers when the player drops the item.
+
+**"useItem"**
+
+For Items and structures, triggers when the player uses said item/structure.
+
+**"enterZone"**
+
+For Zones, triggers when the player enters the zone. (Good for random battles!)
+
+**Conversations:**
+
+Conversations with NPCs can also trigger events, however, rather than using any predefined trigger condition, they simple are triggered by the same keyword the NPC conversation tree uses to find it's responses. See NPCs for more info.
 
 Summary:
 ===
 
-here
+Events are where the entirety of Iter's power comes from.
+
+You could attach an events to an item and make it a health potion.
+
+You could attach a random event to a zone and make it roll for enemies or items.
+
+You can attach an event to a container, telling the player that they have been sprayed with a gas, and teleport them to a new room where they wake up.
+
+Needless to say, as Iter grows, the potential uses of this system will expand. Stay tuned.
